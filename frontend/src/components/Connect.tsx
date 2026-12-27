@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { Portfolio } from "@/lib/portfolio";
+import { Portfolio, pathFor } from "@/lib/portfolio";
 export function ContactForm() {
   const [busy, set] = useState(false),
     [message, notify] = useState("");
@@ -233,7 +233,7 @@ export function Assistant({
                 section === "projects" &&
                 (matches.length ? (
                   matches.map((r) => (
-                    <a key={r.id} href={r.html_url} className="command">
+                      <a key={r.id} href={r.html_url || pathFor(r)} className="command">
                       {r.title} ↗
                     </a>
                   ))

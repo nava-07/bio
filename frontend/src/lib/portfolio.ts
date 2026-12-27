@@ -15,8 +15,9 @@ export type Entry = {
 };
 export type Project = Omit<
   (typeof fallback.projects)[number],
-  "screenshots" | "languages" | "technologies"
+  "id" | "screenshots" | "languages" | "technologies"
 > & {
+  id: number | string;
   languages: string[];
   technologies: string[];
   imageUrl?: string;
@@ -31,6 +32,7 @@ export type Project = Omit<
 };
 export type Portfolio = Omit<
   typeof fallback,
+  | "technologies"
   | "projects"
   | "profiles"
   | "experience"
@@ -38,7 +40,7 @@ export type Portfolio = Omit<
   | "education"
   | "certifications"
   | "hackathons"
-> & { projects: Project[] } & Record<
+> & { projects: Project[]; technologies: string[] } & Record<
     | "profiles"
     | "experience"
     | "achievements"

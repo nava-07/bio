@@ -1,4 +1,5 @@
 import { load } from "@/lib/load";
+import { pathFor } from "@/lib/portfolio";
 import { Records, ResumeLink } from "@/components/MainSite";
 import Print from "./print";
 import Link from "next/link";
@@ -40,8 +41,9 @@ export default async function Page() {
         .filter((r) => r.featured)
         .map((r) => (
           <article key={r.id}>
-            <a className="textlink" href={r.html_url}>
-              {r.title} · {r.full_name} ↗
+            <a className="textlink" href={r.html_url || pathFor(r)}>
+              {r.title}
+              {r.full_name && ` · ${r.full_name}`} ↗
             </a>
             <p>{r.summary}</p>
           </article>

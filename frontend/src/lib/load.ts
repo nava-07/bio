@@ -3,10 +3,11 @@ import type { Portfolio } from "./portfolio";
 import fallback from "./fallback.json";
 let recent: Portfolio | undefined;
 export const load = cache(async (project = ""): Promise<Portfolio> => {
-  const api =
+  const api = new URL(
     process.env.API_URL ||
-    process.env.NEXT_PUBLIC_API_URL ||
-    "http://localhost:5000";
+      process.env.NEXT_PUBLIC_API_URL ||
+      "http://localhost:5000",
+  ).origin;
   try {
     const response = await fetch(
       `${api}/api/portfolio?project=${encodeURIComponent(project)}`,

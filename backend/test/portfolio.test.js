@@ -101,6 +101,35 @@ test("deleting records, optional fields and synced tags survives publication", (
   assert.equal(result.profile.extraRoles, "");
   assert.deepEqual(result.skills, initial.skills.slice(1));
 });
+test("manual projects and standalone technologies survive sync and can be removed", () => {
+  const draft = structuredClone(initial);
+  const id = "manual-1790000000000";
+  draft.technologies = ["GraphQL", "GraphQL"];
+  draft.projects[id] = {
+    title: "Local garden",
+    technologies: "React, CSS",
+    demoUrl: "https://example.org",
+    featured: true,
+  };
+  const saved = validate(draft);
+  const fresh = { ...snapshot, repos: [] };
+  const result = publish(saved, fresh);
+  assert.deepEqual(result.technologies, ["GraphQL"]);
+  assert.equal(result.projects[0].name, id);
+  assert.equal(result.projects[0].demo, "https://example.org");
+  assert.equal(result.projects[0].html_url, "");
+  assert.deepEqual(result.projects[0].technologies, ["React", "CSS"]);
+  saved.projects[id].hidden = true;
+  assert.equal(publish(saved, fresh).projects.length, 0);
+  saved.projects[id].sourceUrl = "javascript:alert(1)";
+  assert.throws(() => validate(saved));
+  delete saved.projects[id];
+  assert.equal(
+    publish(validate(saved), snapshot).projects.length,
+    snapshot.repos.length,
+  );
+  assert.throws(() => validate({ ...saved, technologies: [""] }));
+});
 test("invalid links and unreviewed PDFs cannot publish", () => {
   assert.throws(() =>
     validate({

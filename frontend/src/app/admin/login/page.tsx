@@ -19,12 +19,25 @@ export default function Login() {
                 Object.fromEntries(new FormData(e.currentTarget)),
               ),
             });
-            const data = await res.json();
+            const data = await res.json().catch(() => null);
             if (!res.ok) {
-              set(data.message || "Sign in failed.");
+              set(
+                data?.message ||
+                  (res.status === 403
+                    ? "Site origin rejected. Check FRONTEND_URL on the backend."
+                    : res.status === 404
+                      ? "Login endpoint not found. Check API_URL on Vercel."
+                      : `Sign in unavailable (HTTP ${res.status}).`),
+              );
               return;
             }
-            localStorage.removeItem("adminInfo");
+            if (!data || typeof data.name !== "string") {
+              set("Unexpected login response. Check API_URL on Vercel.");
+              return;
+            }
+            try {
+              localStorage.removeItem("adminInfo");
+            } catch {}
             location.replace("/admin/dashboard");
           } catch {
             set("Sign in unavailable. Check the API connection.");

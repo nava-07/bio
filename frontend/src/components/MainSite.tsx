@@ -31,6 +31,7 @@ import { Portfolio, Entry, pathFor, unique } from "@/lib/portfolio";
 import { Gallery, Skills } from "./Showcase";
 import { Assistant, ContactForm } from "./Connect";
 import Background3D from "./Background3D";
+import ModuleNav from "./ModuleNav";
 
 const sections = [
   "Home",
@@ -40,10 +41,13 @@ const sections = [
   "Experience",
   "Education",
   "Achievements",
+  "Hackathons",
+  "Certifications",
   "Technologies",
+  "Statistics",
+  "Resume",
   "Contact",
 ];
-const extra = ["Hackathons", "Certifications", "Statistics", "Resume"];
 const Terminal = dynamic(() => import("./HackerTerminal"), { ssr: false });
 type Props = { data: Portfolio };
 function Header({ data, onSearch }: { onSearch: () => void } & Props) {
@@ -77,21 +81,17 @@ function Header({ data, onSearch }: { onSearch: () => void } & Props) {
         >
           <img src="/np.svg" width={44} height={34} alt="" />
         </a>
-        <nav aria-label="Portfolio sections">
-          {[sections.slice(1, 5), sections.slice(5)].map((group) => (
-            <div key={group[0]} className="nav-links">
-              {group.map((s) => (
-                <a
-                  aria-current={active === s ? "location" : undefined}
-                  key={s}
-                  href={"#" + s.toLowerCase()}
-                >
-                  {s}
-                </a>
-              ))}
-            </div>
+        <ModuleNav label="Portfolio sections">
+          {sections.map((s) => (
+            <a
+              aria-current={active === s ? "location" : undefined}
+              key={s}
+              href={"#" + s.toLowerCase()}
+            >
+              {s}
+            </a>
           ))}
-        </nav>
+        </ModuleNav>
         <div className="controls">
           <button
             aria-label="Command palette (Ctrl K)"
@@ -109,9 +109,16 @@ function Header({ data, onSearch }: { onSearch: () => void } & Props) {
             <Sun className="sun" />
             <Moon className="moon" />
           </button>
-          <a href="/recruiter" className="recruit">
+          <a
+            href="/recruiter"
+            className="recruit"
+            aria-label="Recruiter mode"
+            title="Recruiter mode"
+          >
             <BriefcaseBusiness />
-            Recruiter<span> mode</span>
+            <b>
+              Recruiter<span> mode</span>
+            </b>
           </a>
           <a
             className="navcv"
@@ -404,7 +411,7 @@ export default function MainSite({
     }))
     .sort((a, b) => b.n - a.n);
   const links = [
-    ...[...sections, ...extra].map((title) => ({
+    ...sections.map((title) => ({
       title,
       href: "#" + title.toLowerCase(),
     })),
@@ -482,14 +489,18 @@ export default function MainSite({
           ),
         )}
         <section id="technologies">
-          <h2 id="statistics">Technologies & developer statistics</h2>
+          <h2>Technologies</h2>
           <div className="tags">
-            {unique(projects.flatMap((project) => project.technologies)).map(
-              (tech) => (
-                <span key={tech}>{tech}</span>
-              ),
-            )}
+            {unique([
+              ...(data.technologies ?? []),
+              ...projects.flatMap((project) => project.technologies),
+            ]).map((tech) => (
+              <span key={tech}>{tech}</span>
+            ))}
           </div>
+        </section>
+        <section id="statistics">
+          <h2>Developer statistics</h2>
           <div className="columns">
             <div>
               {p.githubUrl && (

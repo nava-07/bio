@@ -4,10 +4,11 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
   async rewrites() {
-    const api =
+    const api = new URL(
       process.env.API_URL ||
-      process.env.NEXT_PUBLIC_API_URL ||
-      "http://localhost:5000";
+        process.env.NEXT_PUBLIC_API_URL ||
+        "http://localhost:5000",
+    ).origin;
     return [{ source: "/api/:path*", destination: `${api}/api/:path*` }];
   },
   async headers() {

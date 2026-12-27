@@ -90,11 +90,12 @@ function Find({
   );
 }
 export function Skills({ data }: { data: Portfolio }) {
-  const [visited,visit] = useState<string[]>(["Languages"]);
+  const [visited, visit] = useState<string[]>(["Languages"]);
   const [term, search] = useState(""),
     [cat, category] = useState("All categories"),
     [level, change] = useState("All levels");
-  const filtering = !!term || cat !== "All categories" || level !== "All levels";
+  const filtering =
+    !!term || cat !== "All categories" || level !== "All levels";
   const skills = data.skills.filter(
     (s) =>
       (cat === "All categories" || s.category === cat) &&
@@ -126,40 +127,42 @@ export function Skills({ data }: { data: Portfolio }) {
         <details
           key={c}
           open={filtering || c === "Languages"}
-          onToggle={e=>{
-            if(e.currentTarget.open&&!visited.includes(c))visit(previous=>[...previous,c]);
+          onToggle={(e) => {
+            if (e.currentTarget.open && !visited.includes(c))
+              visit((previous) => [...previous, c]);
           }}
         >
           <summary>{c}</summary>
           <div className="skills">
-            {(filtering || visited.includes(c)) && skills
-              .filter((s) => s.category === c)
-              .map((s) => {
-                const Icon = Object.hasOwn(icons, s.title)
-                  ? icons[s.title]
-                  : CodeXml;
-                const related = data.projects.filter((r) =>
-                  r.technologies.includes(
-                    s.title.replace(/^(HTML)5$|^(CSS)3$/, "$1$2"),
-                  ),
-                );
-                return (
-                  <article className="panel" key={s.title}>
-                    <Icon aria-hidden /> {s.title}
-                    <small>{s.level}</small>
-                    {related.length > 0 && (
-                      <details>
-                        <summary>{related.length} related</summary>
-                        {related.map((r) => (
-                          <a className="command" key={r.id} href={pathFor(r)}>
-                            {r.title}
-                          </a>
-                        ))}
-                      </details>
-                    )}
-                  </article>
-                );
-              })}
+            {(filtering || visited.includes(c)) &&
+              skills
+                .filter((s) => s.category === c)
+                .map((s) => {
+                  const Icon = Object.hasOwn(icons, s.title)
+                    ? icons[s.title]
+                    : CodeXml;
+                  const related = data.projects.filter((r) =>
+                    r.technologies.includes(
+                      s.title.replace(/^(HTML)5$|^(CSS)3$/, "$1$2"),
+                    ),
+                  );
+                  return (
+                    <article className="panel" key={s.title}>
+                      <Icon aria-hidden /> {s.title}
+                      <small>{s.level}</small>
+                      {related.length > 0 && (
+                        <details>
+                          <summary>{related.length} related</summary>
+                          {related.map((r) => (
+                            <a className="command" key={r.id} href={pathFor(r)}>
+                              {r.title}
+                            </a>
+                          ))}
+                        </details>
+                      )}
+                    </article>
+                  );
+                })}
           </div>
         </details>
       ))}
@@ -196,9 +199,17 @@ export function Artwork({ r }: { r: Project }) {
 export function RepoLinks({ r }: { r: Project }) {
   return (
     <div className="actions">
-      <a href={r.html_url} target="_blank" rel="noreferrer">
-        <FaGithub /> GitHub
-      </a>
+      {r.html_url && (
+        <a href={r.html_url} target="_blank" rel="noreferrer">
+          {r.full_name ? (
+            <>
+              <FaGithub /> GitHub
+            </>
+          ) : (
+            "Source"
+          )}
+        </a>
+      )}
       {r.demo && (
         <a href={r.demo} target="_blank" rel="noreferrer">
           Live demo <ArrowUpRight />
@@ -286,9 +297,7 @@ export function Gallery({ projects }: { projects: Project[] }) {
             <h3>
               <a href={pathFor(r)}>{r.title}</a>
             </h3>
-            <p>
-              {r.summary || "Explore the source and documentation on GitHub."}
-            </p>
+            {r.summary && <p>{r.summary}</p>}
             <div className="tags">
               {r.technologies.slice(0, 5).map((t) => (
                 <span key={t}>{t}</span>

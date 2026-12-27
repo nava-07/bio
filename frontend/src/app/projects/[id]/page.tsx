@@ -33,7 +33,7 @@ export default async function Detail(props: Props) {
     "@type": "SoftwareSourceCode",
     name: r.title,
     description: r.summary,
-    codeRepository: r.html_url,
+    codeRepository: r.html_url || undefined,
     programmingLanguage: r.languages,
     url: site + pathFor(r),
   };
@@ -55,7 +55,7 @@ export default async function Detail(props: Props) {
     .slice(0, 6);
   return (
     <main className="sheet cosmic-sheet">
-      <Background3D settings={(await load()).background}/>
+      <Background3D settings={(await load()).background} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -67,7 +67,8 @@ export default async function Detail(props: Props) {
       </Link>
       <h1>{r.title}</h1>
       <small>
-        {r.category} · {r.status} · Updated {r.updated_at.slice(0, 10)}
+        {r.category} · {r.status}
+        {r.full_name && ` · Updated ${r.updated_at.slice(0, 10)}`}
       </small>
       <p>{r.summary}</p>
       <RepoLinks r={r} />
@@ -111,12 +112,17 @@ export default async function Detail(props: Props) {
             </a>
           ),
       )}
-      <p>
-        {r.stars} stars · {r.forks} forks · Created {r.created_at.slice(0, 10)}
-      </p>
-      <a href={r.html_url} className="textlink">
-        {r.full_name} ↗
-      </a>
+      {r.full_name && (
+        <>
+          <p>
+            {r.stars} stars · {r.forks} forks · Created{" "}
+            {r.created_at.slice(0, 10)}
+          </p>
+          <a href={r.html_url} className="textlink">
+            {r.full_name} ↗
+          </a>
+        </>
+      )}
     </main>
   );
 }

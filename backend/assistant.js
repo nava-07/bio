@@ -28,6 +28,7 @@ export async function askPortfolio(data, query, request = fetch) {
     projects,
   } = data;
   const facts = {
+    technologies: data.technologies,
     profile,
     skills,
     experience,

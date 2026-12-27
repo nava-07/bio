@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { Portfolio, Project } from "@/lib/portfolio";
 import Background3D, { type Appearance } from "@/components/Background3D";
+import ModuleNav from "@/components/ModuleNav";
 const Preview = dynamic(() => import("@/components/MainSite"));
 type Row = Record<string, string | number | boolean>;
 type Group =
@@ -16,6 +17,7 @@ type Group =
   | "profiles"
   | "resumes";
 type Content = {
+  technologies: string[];
   profile: Row;
   background: Appearance;
   projects: Record<string, Row>;
@@ -219,7 +221,25 @@ function Item({
     </article>
   );
 }
-function tags(content: Content, r: Project) {
+type StudioProject = Pick<
+  Project,
+  "id" | "name" | "title" | "featured" | "technologies"
+> &
+  Partial<Project>;
+function studioProjects(content: Content, repos: Project[]): StudioProject[] {
+  const manual = Object.entries(content.projects)
+    .filter(([id]) => id.startsWith("manual-"))
+    .reverse()
+    .map(([id, row]) => ({
+      id,
+      name: id,
+      title: String(row.title || "New project"),
+      featured: !!row.featured,
+      technologies: [],
+    }));
+  return [...manual, ...repos];
+}
+function tags(content: Content, r: StudioProject) {
   const value = content.projects[r.id]?.technologies;
   return typeof value === "string"
     ? value
@@ -267,14 +287,15 @@ export default function Dashboard() {
       </>
     );
   const { snapshot, templates, live } = state;
-  const repos = snapshot.repos;
-  const published = repos.filter((r) => !live.projects[r.id]?.hidden);
+  const repos = studioProjects(content, snapshot.repos);
+  const liveRepos = studioProjects(live, snapshot.repos);
+  const published = liveRepos.filter((r) => !live.projects[r.id]?.hidden);
   const counts = {
     published: published.length,
     featured: published.filter(
       (r) => live.projects[r.id]?.featured ?? r.featured,
     ).length,
-    hidden: repos.length - published.length,
+    hidden: liveRepos.length - published.length,
     certificates: live.certifications.length,
     experience: live.experience.length,
     messages: mail.length,
@@ -285,6 +306,13 @@ export default function Dashboard() {
   const matches = (...values: unknown[]) =>
     values.join(" ").toLowerCase().includes(filter.trim().toLowerCase());
   const visibleRepos = repos.filter((r) => !content.projects[r.id]?.hidden);
+  const allTags = Array.from(
+    new Set([
+      ...(content.technologies ?? []),
+      ...visibleRepos.flatMap((r) => tags(content, r)),
+    ]),
+  ).sort();
+  const photo = String(content.profile.photoUrl || "");
   const change = (fn: (d: Content) => void) =>
     edit((old) => {
       const next = structuredClone(old!);
@@ -333,7 +361,7 @@ export default function Dashboard() {
         <Link href="/admin/archive">Legacy records</Link>
         <button onClick={() => action("logout")}>Sign out</button>
       </div>
-      <div className="actions">
+      <ModuleNav label="Dashboard modules">
         {[
           "overview",
           "profile",
@@ -354,7 +382,7 @@ export default function Dashboard() {
             {t}
           </button>
         ))}
-      </div>
+      </ModuleNav>
       <div className="tools">
         <div className="actions">
           {["draft", "preview", "publish"].map((m) => (
@@ -398,12 +426,40 @@ export default function Dashboard() {
       )}
       {tab === "technologies" && (
         <>
+          <form
+            className="add-tech"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const form = e.currentTarget;
+              const tag = String(new FormData(form).get("technology")).trim();
+              if (
+                !tag ||
+                allTags.some((t) => t.toLowerCase() === tag.toLowerCase())
+              )
+                return notify("Enter a new technology name.");
+              change((d) => {
+                d.technologies = [...(d.technologies ?? []), tag];
+              });
+              search("");
+              form.reset();
+              notify(`${tag} added to the draft.`);
+            }}
+          >
+            <input
+              name="technology"
+              aria-label="New technology"
+              placeholder="New technology"
+              required
+              maxLength={100}
+              pattern="[^,]+"
+            />
+            <button className="primary">Add entry</button>
+          </form>
           <p>
             Renaming or deleting a tag updates every listed project using it.
             Edit a single project under Projects.
           </p>
-          {Array.from(new Set(visibleRepos.flatMap((r) => tags(content, r))))
-            .sort()
+          {allTags
             .filter((t) => matches(t))
             .map((t) => {
               const affected = visibleRepos.filter((r) =>
@@ -411,6 +467,13 @@ export default function Dashboard() {
               );
               const replace = (value: string) =>
                 change((d) => {
+                  d.technologies = [
+                    ...new Set(
+                      (d.technologies ?? [])
+                        .map((tag) => (tag === t ? value : tag))
+                        .filter(Boolean),
+                    ),
+                  ];
                   for (const r of affected) {
                     const next = tags(d, r)
                       .map((tag) => (tag === t ? value : tag))
@@ -425,9 +488,11 @@ export default function Dashboard() {
                 <Item
                   key={t}
                   title={t}
-                  description={affected
-                    .map((r) => content.projects[r.id]?.title || r.title)
-                    .join(", ")}
+                  description={
+                    affected
+                      .map((r) => content.projects[r.id]?.title || r.title)
+                      .join(", ") || "Standalone technology"
+                  }
                   remove={() => replace("")}
                 >
                   <form
@@ -443,6 +508,7 @@ export default function Dashboard() {
                       Technology
                       <input
                         name="tag"
+                        maxLength={100}
                         defaultValue={t}
                         required
                         pattern="[^,]+"
@@ -552,70 +618,145 @@ export default function Dashboard() {
       )}
       {tab === "profile" && (
         <>
+          <div className="panel photo-editor">
+            {photo &&
+              /^(https:\/\/|\/api\/media\/|\/portrait\.webp$)/.test(photo) && (
+                <img src={photo} alt="Profile photo preview" />
+              )}
+            <div>
+              <h3>Update profile photo</h3>
+              <small>Upload a JPG, PNG or WebP up to 4 MB, then publish.</small>
+              <Editor
+                row={content.profile}
+                fields={{ photoUrl: "" }}
+                notify={notify}
+                update={(_, v) =>
+                  change((d) => {
+                    d.profile.photoUrl = v;
+                  })
+                }
+              />
+              <div className="actions">
+                {photo && (
+                  <button
+                    onClick={() =>
+                      change((d) => {
+                        d.profile.photoUrl = "";
+                      })
+                    }
+                  >
+                    Remove photo
+                  </button>
+                )}
+                {photo !== "/portrait.webp" && (
+                  <button
+                    onClick={() =>
+                      change((d) => {
+                        d.profile.photoUrl = "/portrait.webp";
+                      })
+                    }
+                  >
+                    Restore original
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
           <p>
             Separate rotating titles and extra roles with |. Name and title are
             required.
           </p>
-          {Object.entries(content.profile).map(([k, v]) => (
-            <Item
-              key={k}
-              matched={matches(label(k), v)}
-              title={label(k)}
-              description={
-                typeof v === "boolean"
-                  ? v
-                    ? "Enabled"
-                    : "Disabled"
-                  : String(v) || "Not set"
-              }
-              remove={
-                v &&
-                typeof v === "string" &&
-                !["name", "title", "theme"].includes(k)
-                  ? () =>
-                      change((d) => {
-                        d.profile[k] = "";
-                      })
-                  : undefined
-              }
-            >
-              <Editor
-                row={content.profile}
-                fields={{ [k]: v }}
-                notify={notify}
-                update={(key, value) =>
-                  change((d) => {
-                    d.profile[key] = value;
-                  })
+          {Object.entries(content.profile)
+            .filter(([k]) => k !== "photoUrl")
+            .map(([k, v]) => (
+              <Item
+                key={k}
+                matched={matches(label(k), v)}
+                title={label(k)}
+                description={
+                  typeof v === "boolean"
+                    ? v
+                      ? "Enabled"
+                      : "Disabled"
+                    : String(v) || "Not set"
                 }
-              />
-            </Item>
-          ))}
+                remove={
+                  v &&
+                  typeof v === "string" &&
+                  !["name", "title", "theme"].includes(k)
+                    ? () =>
+                        change((d) => {
+                          d.profile[k] = "";
+                        })
+                    : undefined
+                }
+              >
+                <Editor
+                  row={content.profile}
+                  fields={{ [k]: v }}
+                  notify={notify}
+                  update={(key, value) =>
+                    change((d) => {
+                      d.profile[key] = value;
+                    })
+                  }
+                />
+              </Item>
+            ))}
         </>
       )}
       {tab === "projects" && (
         <>
+          <button
+            className="primary"
+            onClick={() => {
+              const id = `manual-${Date.now()}`;
+              search("");
+              change((d) => {
+                d.projects[id] = {
+                  title: "",
+                  category: "Project",
+                  status: "Portfolio",
+                  order: 0,
+                  featured: false,
+                  hidden: false,
+                  technologies: "",
+                };
+              });
+            }}
+          >
+            Add entry
+          </button>
           <p>
-            Repository links follow GitHub. Use commas for categories and
-            technologies, spaces for screenshot URLs. Lower orders display
-            first. Removing a project hides it from the portfolio, including its
-            detail page. The GitHub repository stays intact.
+            Add a project with or without a repository. Use commas for
+            categories and technologies, spaces for screenshot URLs. Lower
+            orders display first. Removing a project hides it from the
+            portfolio, including its detail page. The GitHub repository stays
+            intact.
           </p>
           {repos.map((r) => {
-            const fields = {
-              ...templates.projects,
-              title: r.title,
-              summary: r.summary,
-              order: r.order,
-              featured: r.featured,
-              category: r.category,
-              status: r.status,
-              demoUrl: r.demo,
-              technologies: r.technologies.join(", "),
-            };
+            const manual = typeof r.id === "string";
+            const fields: Row = manual
+              ? { ...templates.projects, sourceUrl: "" }
+              : {
+                  ...templates.projects,
+                  title: r.title,
+                  summary: r.summary ?? "",
+                  order: r.order ?? 0,
+                  featured: r.featured,
+                  category: r.category ?? "",
+                  status: r.status ?? "",
+                  demoUrl: r.demo ?? "",
+                  technologies: r.technologies.join(", "),
+                };
+            if (manual) {
+              delete fields.hideDocumentation;
+              delete fields.hideRepositoryScreenshots;
+            }
             return (
               <Item
                 key={r.id}
+                initiallyOpen={manual && !content.projects[r.id]?.title}
                 matched={matches(
                   r.name,
                   r.title,
@@ -624,16 +765,20 @@ export default function Dashboard() {
                 )}
                 title={String(content.projects[r.id]?.title || r.title)}
                 description={
-                  (content.projects[r.id]?.hidden ? "Removed · " : "") +
-                  r.full_name
+                  (content.projects[r.id]?.hidden ? "Hidden · " : "") +
+                  (manual ? "Manual project" : r.full_name)
                 }
                 remove={() =>
                   change((d) => {
+                    if (manual) {
+                      delete d.projects[r.id];
+                      return;
+                    }
                     d.projects[r.id] = { ...d.projects[r.id], hidden: true };
                   })
                 }
                 restore={
-                  content.projects[r.id]?.hidden
+                  !manual && content.projects[r.id]?.hidden
                     ? () =>
                         change((d) => {
                           d.projects[r.id].hidden = false;
@@ -641,9 +786,11 @@ export default function Dashboard() {
                     : undefined
                 }
               >
-                <a className="textlink" href={r.html_url}>
-                  {r.full_name} ↗
-                </a>
+                {!manual && (
+                  <a className="textlink" href={r.html_url}>
+                    {r.full_name} ↗
+                  </a>
+                )}
                 <Editor
                   row={content.projects[r.id] || {}}
                   fields={fields}
@@ -654,22 +801,24 @@ export default function Dashboard() {
                     })
                   }
                 />
-                <button
-                  onClick={() => {
-                    if (confirm("Clear overrides?"))
-                      change((d) => {
-                        delete d.projects[r.id];
-                      });
-                  }}
-                >
-                  Restore GitHub defaults
-                </button>
+                {!manual && (
+                  <button
+                    onClick={() => {
+                      if (confirm("Clear overrides?"))
+                        change((d) => {
+                          delete d.projects[r.id];
+                        });
+                    }}
+                  >
+                    Restore GitHub defaults
+                  </button>
+                )}
               </Item>
             );
           })}
         </>
       )}
-      {Array.isArray(content[group]) && (
+      {tab !== "technologies" && Array.isArray(content[group]) && (
         <>
           {tab === "resumes" && (
             <p>

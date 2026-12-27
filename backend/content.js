@@ -31,6 +31,7 @@ export const backgroundLimits = {
 };
 export const withBackground = (content) => ({
   ...content,
+  technologies: content.technologies ?? [],
   profile: { ...profile, ...content.profile },
   background: { ...background, ...content.background },
 });
@@ -160,6 +161,7 @@ const skills = {
     "Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems, Software Engineering, Analytical Thinking, Problem Solving",
 };
 export const initial = {
+  technologies: [],
   background,
   profile,
   projects: {},
@@ -244,6 +246,36 @@ function check(record, fields) {
       throw Error("Separate HTTPS screenshot URLs with spaces");
   }
 }
+const manualId = /^manual-\d{13}$/;
+function manualRepos(projects) {
+  return Object.entries(projects)
+    .filter(([id]) => manualId.test(id))
+    .map(([id, row]) => {
+      const date = new Date(Number(id.slice(7))).toISOString();
+      return {
+        id,
+        name: id,
+        title: row.title,
+        full_name: "",
+        html_url: row.sourceUrl || "",
+        summary: "",
+        category: "Project",
+        status: "Portfolio",
+        featured: false,
+        order: 0,
+        stars: 0,
+        forks: 0,
+        language: "",
+        languages: [],
+        technologies: [],
+        screenshots: [],
+        topics: [],
+        demo: "",
+        created_at: date,
+        updated_at: date,
+      };
+    });
+}
 export function validate(data) {
   check(data.profile, profile);
   const { email, cgpa, theme, name, title } = data.profile;
@@ -255,7 +287,18 @@ export function validate(data) {
     !["light", "dark"].includes(theme)
   )
     throw Error("Check profile fields, CGPA (0–10) and theme (dark or light)");
+  const technologies = data.technologies === undefined ? [] : data.technologies;
+  if (
+    !Array.isArray(technologies) ||
+    technologies.length > 250 ||
+    technologies.some(
+      (t) =>
+        typeof t !== "string" || !t.trim() || t.length > 100 || t.includes(","),
+    )
+  )
+    throw Error("Enter one technology per entry (up to 100 characters).");
   const clean = {
+    technologies: [...new Set(technologies.map((t) => t.trim()))],
     profile: { ...profile, ...data.profile },
     projects: {},
     background: appearance(data.background),
@@ -263,8 +306,16 @@ export function validate(data) {
   for (const [key, fields] of Object.entries(templates)) {
     if (key === "projects") {
       for (const [id, record] of Object.entries(data.projects)) {
-        if (!/^\d+$/.test(id)) throw Error("Invalid repository ID");
-        check(record, fields);
+        if (manualId.test(id)) {
+          check(record, { ...fields, sourceUrl: "" });
+          if (!record.title?.trim())
+            throw Error("Enter a title for each new project.");
+          if (record.sourceUrl && !record.sourceUrl.startsWith("https://"))
+            throw Error("Use an HTTPS source URL.");
+        } else {
+          if (!/^\d+$/.test(id)) throw Error("Invalid repository ID");
+          check(record, fields);
+        }
         clean.projects[id] = record;
       }
     } else {
@@ -290,7 +341,7 @@ export function validate(data) {
 export function publish(data, snapshot, detail) {
   const { projects, resumes, ...rest } = withBackground(data);
   const { repos, ...stats } = snapshot;
-  const list = repos
+  const list = [...manualRepos(projects), ...repos]
     .flatMap((r) => {
       const edit = projects[r.id] || {};
       if (edit.hidden) return [];
