@@ -42,6 +42,13 @@ To refresh bootstrap data, run `node github.js --snapshot` then `node export-pub
 
 ## Deployment
 
+[Deploy the API to Render](https://render.com/deploy?repo=https://github.com/nava-07/bio)
+
+1. The root `render.yaml` creates a free Node 24 backend in Singapore and generates `JWT_SECRET`. For an existing Render service, update its settings instead of creating a duplicate.
+2. Enter `MONGO_URI` (Atlas connection string with database name), `FRONTEND_URL` (exact production frontend origin, e.g. `https://bio-khaki.vercel.app`) and a fresh `OPENROUTER_API_KEY` in Render. Allow the service's outbound IP ranges in Atlas Network Access. If the first deploy failed while waiting for database access, redeploy.
+3. Check `https://<assigned-host>.onrender.com/health` for `OK`. Set the Vercel project's `API_URL` to that Render origin, without `/health` or `/api`, and redeploy the frontend.
+4. For a new database, provision the admin once with `npm run admin` from `backend` on a trusted machine using that same Atlas `MONGO_URI` and temporary admin variables as described in Local setup. Allow that machine’s IP in Atlas during provisioning.
+
 * Deploy `backend` as a long-running Node web service with `npm ci --omit=dev` and `npm start`. Set `NODE_ENV=production`, fresh secrets and `FRONTEND_URL=https://bio-khaki.vercel.app` (comma-separated exact additional origins if needed). Configure `TRUST_PROXY_HOPS` only after verifying the trusted proxy chain and forwarded client IP. Limits use process memory; share a limiter before scaling beyond one instance.
 * Vercel project root: `frontend`, Next.js preset, Node 24. Set `API_URL` to the HTTPS backend origin **without** a trailing slash or `/api` at build and runtime. Redeploy when changing it. Next rewrites `/api/*` to that origin so cookies stay first-party. Preserve the origin header.
 * Optional email: configure `RESEND_API_KEY`, verified `MAIL_FROM` and recipient `MAIL_TO`. Success means MongoDB saved the contact; delivery failures are logged separately. Without these variables only the inbox is used.
