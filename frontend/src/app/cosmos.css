@@ -1,0 +1,257 @@
+.cosmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  contain: strict;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse at 102% 52%, #26062426, transparent 46%),
+    color-mix(in srgb, var(--space) 42%, #030304);
+}
+.cosmos canvas,
+.cosmos .starmap,
+.cosmos .horizon,
+.cosmos .mist {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 1.45s;
+}
+.cosmos canvas {
+  opacity: 0;
+}
+.cosmos[data-live="true"] canvas {
+  opacity: 1;
+}
+.cosmos .starmap {
+  background: url(/star-map.png) repeat;
+  background-size: var(--spacing) auto;
+  opacity: calc(var(--shine) * 0.72);
+}
+.cosmos[data-live="true"] .starmap {
+  opacity: 0;
+}
+.cosmos .mist {
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  background:
+    radial-gradient(ellipse 37% 35% at 87% 33%, #c3deff77, transparent),
+    radial-gradient(ellipse 40% 34% at 9% 90%, #876ede94, transparent),
+    linear-gradient(
+      116deg,
+      #21468f 5%,
+      #384183 42%,
+      var(--starlight) 81%,
+      #6454af
+    );
+  mask: url(/nebula.webp) center / cover luminance;
+  opacity: var(--mist);
+}
+.cosmos:is([data-section="projects"], [data-section="about"]) .mist {
+  opacity: calc(var(--mist) * 0.42);
+}
+.cosmos .horizon {
+  background: radial-gradient(
+    ellipse 85% 39% at 50% 116%,
+    #0c1d49 0 68%,
+    #a6d3ff 69%,
+    var(--starlight) 70%,
+    transparent 85%
+  );
+  opacity: 0;
+}
+.cosmos[data-section="contact"] .horizon {
+  opacity: calc(var(--mist) * 0.64);
+}
+.bio #home:before,
+.bio #home:after {
+  display: none;
+}
+.bio:not(:has(.cosmos[data-live="true"])) .tile {
+  animation: none;
+}
+.bio .bar,
+.bio .panel,
+.bio .metrics,
+.bio .records article,
+.bio #contact form,
+.recruiter-sheet {
+  background:
+    linear-gradient(125deg, #8daaff09, transparent 65%),
+    color-mix(in srgb, var(--surface) 63%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue) 18%, transparent);
+  box-shadow:
+    inset 0 1px #ffffff08,
+    0 14px 34px #0105180d;
+}
+.bio .bar {
+  background-color: color-mix(in srgb, var(--surface) 74%, transparent);
+}
+.bio .identity, .bio .wrap > section + section, .sheet.cosmic-sheet {
+  text-shadow:0 1px 4px var(--bg),0 0 10px var(--bg);
+}
+.bio .identity h1 strong,.bio .btn,.bio .tile,.bio .art,.bio .tags,.bio input,.bio select {text-shadow:none}
+.sheet.cosmic-sheet {
+  position:relative;
+  isolation:isolate;
+  background:transparent;
+}
+.cosmic-sheet .cosmos {z-index:-2}
+.cosmic-sheet::before {
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  z-index:-1;
+  content:"";
+  background:color-mix(in srgb,var(--bg) 66%,transparent);
+  pointer-events:none;
+}
+.bio .records article,
+.bio #contact form {
+  border-radius: 16px;
+  padding: clamp(18px, 2.2vw, 30px);
+  margin-bottom: 14px;
+}
+.bio :is(#achievements, #certifications, #hackathons) article {
+  border-left: 2px solid #cdaf795c;
+}
+.bio .records article strong {
+  align-self: center;
+}
+.bio #contact form {
+  backdrop-filter: blur(10px);
+}
+.recruiter-sheet {
+  margin-block: 32px;
+  border-radius: 20px;
+  padding: clamp(20px, 4vw, 52px);
+}
+.sky-menu {
+  max-width: 390px;
+}
+.sky-option {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 14px;
+  width: 100%;
+  border-radius: 10px;
+}
+.sky-option[aria-pressed="true"],
+.sky-option:hover {
+  background: var(--tint);
+  color: var(--blue);
+}
+.sky-editor {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.sky-preview {
+  position: sticky;
+  top: 135px;
+  isolation: isolate;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.cosmos.compact {
+  position: absolute;
+}
+.mini-orbit {
+  position: absolute;
+  inset: 14%;
+  border: 1px solid var(--starlight);
+  border-radius: 50%;
+  box-shadow: inset 0 0 45px #498fff55;
+}
+.cosmos[data-live="true"] .mini-orbit {
+  display: none;
+}
+.sky-editor .panel {
+  margin: 0;
+}
+.sky-field {
+  display: block;
+  margin-bottom: 18px;
+}
+.sky-field span {
+  float: right;
+  color: var(--blue);
+}
+.studio .sky-field input {
+  padding: 0;
+  accent-color: var(--blue);
+  margin-top: 6px;
+}
+.studio .sky-field input[type="color"] {
+  height: 42px;
+}
+.studio .sky-field input[type="range"] {
+  height: 26px;
+}
+.light .cosmos {
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse at 74% 42%, color-mix(in srgb,var(--starlight) 10%,#ebf2ff), transparent 53%),
+    linear-gradient(156deg, #f5f9ff, white 65%, #e8f0fe);
+}
+.light .cosmos .mist {
+  background: linear-gradient(145deg, #85b7fa, #b5bbeb, #709ff7);
+  opacity: calc(var(--mist) * 0.52);
+}
+.light .cosmos .starmap {
+  filter: brightness(0.34) saturate(4);
+}
+.light .cosmos .horizon {
+  background: radial-gradient(
+    ellipse 85% 39% at 50% 116%,
+    #fff 0 68%,
+    #427dce 69%,
+    #98c1ff 70%,
+    transparent 85%
+  );
+}
+.light .bio:has(.cosmos) #home:before {
+  opacity: 0.45;
+}
+.light .bio .tile {
+  background: linear-gradient(125deg, #264577, #1c3156);
+}
+@media (max-width: 750px) {
+  .sky-editor {
+    grid-template-columns: 1fr;
+  }
+  .sky-preview {
+    position: relative;
+    top: auto;
+    aspect-ratio: 1.45;
+  }
+  .bio .records article strong {
+    align-self: start;
+  }
+}
+@media print {
+  .cosmos,
+  .cosmic-sheet::before {
+    display: none;
+  }
+  .sheet.cosmic-sheet {text-shadow:none}
+  .recruiter-sheet {
+    background: white;
+    border: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+}

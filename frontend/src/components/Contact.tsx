@@ -79,8 +79,8 @@ export default function Contact() {
 
             <div className="space-y-5">
               {[
-                { icon: <User className="w-5 h-5" />, title: "Name", value: settings.name || "Navaneeth", href: null },
-                { icon: <Mail className="w-5 h-5" />, title: "Email", value: settings.contactEmail || "navaneeth9788@gmail.com", href: `mailto:${settings.contactEmail}` },
+                { icon: <User className="w-5 h-5" />, title: "Name", value: settings.name || "Your Name", href: null },
+                { icon: <Mail className="w-5 h-5" />, title: "Email", value: settings.contactEmail || "your.email@example.com", href: `mailto:${settings.contactEmail}` },
                 { icon: <MapPin className="w-5 h-5" />, title: "Location", value: settings.contactAddress || "India", href: null },
                 { icon: <Phone className="w-5 h-5" />, title: "Phone", value: settings.contactPhone || "Available on request", href: `tel:${settings.contactPhone}` },
               ].map((item, i) => (
@@ -230,7 +230,7 @@ export default function Contact() {
       {/* Footer */}
       <div className="mt-20 pt-8 border-t border-white/5 text-center">
         <p className="text-[10px] text-gray-600 uppercase tracking-[0.3em] font-orbitron">
-          © 2026 Navaneeth. Designed & Built with Precision.
+          © 2026 {settings.name || 'Portfolio'}. Designed & Built with Precision.
         </p>
       </div>
     </section>

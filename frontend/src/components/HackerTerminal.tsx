@@ -15,8 +15,7 @@ export default function HackerTerminal({ isOpen, onClose }: { isOpen: boolean; o
   const router = useRouter();
   const [inputValue, setInputValue] = useState("");
   const [history, setHistory] = useState<TerminalLine[]>([
-    { text: "NAVANEETH SECURITY LOGINS v4.0", type: "success" },
-    { text: "ENTER PASSCODE SEQUENCE TO PROCEED.", type: "output" },
+    { text: "BIO • DEVELOPER TERMINAL", type: "success" },
     { text: "TYPE 'help' FOR A LIST OF AVAILABLE COMMANDS.", type: "output" }
   ]);
   const [glitchActive, setGlitchActive] = useState(false);
@@ -47,10 +46,9 @@ export default function HackerTerminal({ isOpen, onClose }: { isOpen: boolean; o
 
     const newHistory = [...history, { text: `user@system:~$ ${inputValue}`, type: "input" as const }];
 
-    if (cleanInput === "012345") {
+    if (cleanInput === "login") {
       setAccessGranted(true);
-      newHistory.push({ text: "CRITICAL DECRYPTION KEY ACCEPTED.", type: "success" });
-      newHistory.push({ text: "REDIRECTING TO COGNITIVE WORKSPACE IN 1.5S...", type: "success" });
+      newHistory.push({ text: "Opening administrator sign in…", type: "output" });
       setHistory(newHistory);
       setInputValue("");
       
@@ -213,7 +211,7 @@ export default function HackerTerminal({ isOpen, onClose }: { isOpen: boolean; o
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
             className="flex-1 bg-transparent text-xs text-white outline-none border-none caret-[#00f0ff] selection:bg-[#00f0ff]/30"
-            placeholder={accessGranted ? "REDIRECT SEQUENCE INITIATED..." : "ENTER AUTH SEQUENCE..."}
+            placeholder={accessGranted ? "Redirecting…" : "Enter command"}
             autoComplete="off"
             autoFocus
           />

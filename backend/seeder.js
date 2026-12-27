@@ -1,33 +1,29 @@
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import User from './models/User.js';
-import connectDB from './config/db.js';
-
-dotenv.config();
-
-connectDB();
-
-const importData = async () => {
-  try {
-    await User.deleteMany();
-
-    await User.create({
-      name: 'navaneeth9788',
-      email: 'navaneeth9788@gmail.com',
-      password: 'Navaneeth@530',
-      role: 'admin'
-    });
-
-    console.log('Data Imported!');
-    process.exit();
-  } catch (error) {
-    console.error(`${error}`);
-    process.exit(1);
-  }
-};
-
-if (process.argv[2] === '-d') {
-  // destroyData();
-} else {
-  importData();
+import "dotenv/config";
+import mongoose from "mongoose";
+import User from "./models/User.js";
+const email = process.env.ADMIN_EMAIL?.trim().toLowerCase(),
+  password = process.env.ADMIN_PASSWORD;
+if (
+  !email ||
+  !password ||
+  password.length < 16 ||
+  Buffer.byteLength(password) > 72
+)
+  throw Error(
+    "Provide ADMIN_EMAIL and a new password (16 characters minimum, 72 bytes maximum).",
+  );
+await mongoose.connect(process.env.MONGO_URI);
+try {
+  const user = (await User.findOne({ email })) || new User({ email });
+  Object.assign(user, {
+    password,
+    name: "Navaneeth P",
+    role: "admin",
+    provisioned: true,
+    session: undefined,
+  });
+  await user.save();
+  console.log("Administrator provisioned.");
+} finally {
+  await mongoose.disconnect();
 }

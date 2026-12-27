@@ -53,7 +53,7 @@ export default function IntroGate({ onEnter }: { onEnter: () => void }) {
             Digital Identity Decrypted
           </div>
           <h1 className="text-4xl md:text-6xl font-bold font-orbitron tracking-tight mb-2 uppercase select-none">
-            NAVANEETH
+            PORTFOLIO
           </h1>
           <p className="text-sm tracking-[0.2em] text-gray-500 uppercase max-w-sm mx-auto">
             Full-Stack Creative Architect & Software Engineer
@@ -97,7 +97,7 @@ export default function IntroGate({ onEnter }: { onEnter: () => void }) {
       </div>
 
       <div className="absolute bottom-10 text-[9px] text-gray-500 uppercase tracking-widest">
-        © 2026 NAVANEETH SYSTEMS INC. ALL RIGHTS RESERVED
+        © 2026 SYSTEMS INC. ALL RIGHTS RESERVED
       </div>
     </motion.div>
   );

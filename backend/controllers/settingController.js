@@ -7,7 +7,7 @@ export const getSettings = async (req, res) => {
   try {
     let settings = await Setting.findOne();
     if (!settings) {
-      settings = await Setting.create({ name: 'Navaneeth' });
+      settings = await Setting.create({ name: '' });
     }
     res.json(settings);
   } catch (error) {

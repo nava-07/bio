@@ -54,7 +54,7 @@ export default function Navbar() {
               WebkitTextFillColor: "transparent",
             }}
           >
-            NAVANEETH
+            PORTFOLIO
           </motion.div>
         </Link>
 

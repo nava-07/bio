@@ -23,39 +23,31 @@ export default function About() {
     fetchSettings();
   }, []);
 
-  const handleDownload = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const handleDownload = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     if (!settings.resumeUrl) return;
 
     const url = settings.resumeUrl.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${settings.resumeUrl}` : settings.resumeUrl;
     const filename = settings.resumeUrl.split('/').pop()?.split('-').slice(1).join('-') || 'Resume.pdf';
 
-    try {
-      const response = await axios.get(url, { responseType: 'blob' });
-      const blob = new Blob([response.data], { type: (response.headers['content-type'] as string) || 'application/pdf' });
-      const downloadUrl = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(downloadUrl);
-    } catch (error) {
-      console.error("Download failed", error);
-      // Fallback to opening in new tab
-      window.open(url, '_blank');
-    }
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const photoSrc = settings.photoUrl
     ? (settings.photoUrl.startsWith('/') ? `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${settings.photoUrl}` : settings.photoUrl)
-    : "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop";
+    : "";
 
   const stats = [
-    { label: "Years Exp.", value: settings.yearsExp || "5+" },
-    { label: "Projects", value: settings.projectsCount || "30+" },
-    { label: "Achievements", value: settings.achievementsCount || "20+" },
+    { label: "Years Exp.", value: settings.yearsExp || "" },
+    { label: "Projects Completed", value: settings.projectsCount || "" },
+    { label: "Happy Clients", value: settings.achievementsCount || "" },
   ];
 
   return (

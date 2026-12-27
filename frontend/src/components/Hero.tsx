@@ -10,7 +10,7 @@ export default function Hero() {
   const [text, setText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [settings, setSettings] = useState<any>({
-    name: "Navaneeth",
+    name: "",
     heroText: "Full-Stack Developer & UI/UX Enthusiast",
     photoUrl: ""
   });

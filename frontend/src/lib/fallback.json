@@ -1,0 +1,958 @@
+{
+  "background": {
+    "enabled": true,
+    "quality": "Balanced",
+    "starDensity": 100,
+    "starSpeed": 100,
+    "starBrightness": 100,
+    "shootingStarsPerMinute": 1,
+    "interaction": 65,
+    "nebulaOpacity": 0,
+    "primaryColor": "#030304",
+    "accentColor": "#548aff",
+    "sphere": false,
+    "rotationSpeed": 100,
+    "constellations": false
+  },
+  "profile": {
+    "extraRoles": "Java Developer | Problem Solver | Computer Science Engineering Student",
+    "aboutHeadline": "Turning ideas into impactful digital experiences.",
+    "name": "Navaneeth P",
+    "title": "Software Developer | Full-Stack Developer | AI & ML Enthusiast",
+    "summary": "I am Navaneeth P, a Computer Science and Engineering student with a strong passion for software development, full-stack engineering and artificial intelligence. I enjoy solving real-world problems through analytical thinking, innovative technologies and practical software solutions. My interests include building scalable applications, developing intelligent systems and continuously improving my technical and problem-solving abilities.",
+    "tagline": "Building intelligent software. Solving real-world problems.",
+    "location": "Coimbatore, Tamil Nadu, India",
+    "nationality": "Indian",
+    "email": "navaneeth9788@gmail.com",
+    "cgpa": "7.87",
+    "githubUrl": "https://github.com/nava-07",
+    "linkedinUrl": "https://www.linkedin.com/in/navaneeth-p-404790358/",
+    "photoUrl": "/portrait.webp",
+    "branding": "Effective communicator, Team player, Continuous learner, Analytical problem solver, Technology enthusiast, Innovative thinker",
+    "interests": "Full-stack development, artificial intelligence, machine learning and software engineering",
+    "goals": "Build scalable applications and intelligent tools with teams solving practical problems.",
+    "seoTitle": "Navaneeth P | Software Developer, Full-Stack Developer & AI/ML Enthusiast",
+    "seoDescription": "Explore Navaneeth P's professional developer portfolio featuring full-stack applications, artificial intelligence projects, technical skills, achievements and software engineering experience.",
+    "theme": "dark",
+    "assistant": true,
+    "notice": ""
+  },
+  "skills": [
+    {
+      "title": "Java",
+      "category": "Languages",
+      "level": "Core"
+    },
+    {
+      "title": "Python",
+      "category": "Languages",
+      "level": "Core"
+    },
+    {
+      "title": "JavaScript",
+      "category": "Languages",
+      "level": "Core"
+    },
+    {
+      "title": "C",
+      "category": "Languages",
+      "level": "Familiar"
+    },
+    {
+      "title": "C++",
+      "category": "Languages",
+      "level": "Familiar"
+    },
+    {
+      "title": "SQL",
+      "category": "Languages",
+      "level": "Core"
+    },
+    {
+      "title": "Dart",
+      "category": "Languages",
+      "level": "Familiar"
+    },
+    {
+      "title": "TypeScript",
+      "category": "Languages",
+      "level": "Familiar"
+    },
+    {
+      "title": "HTML5",
+      "category": "Frontend",
+      "level": "Core"
+    },
+    {
+      "title": "CSS3",
+      "category": "Frontend",
+      "level": "Core"
+    },
+    {
+      "title": "React",
+      "category": "Frontend",
+      "level": "Core"
+    },
+    {
+      "title": "Tailwind CSS",
+      "category": "Frontend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Vite",
+      "category": "Frontend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Responsive Web Design",
+      "category": "Frontend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Next.js",
+      "category": "Frontend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Node.js",
+      "category": "Backend",
+      "level": "Core"
+    },
+    {
+      "title": "Express",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Flask",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Spring Boot",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "FastAPI",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "REST APIs",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "JWT Authentication",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "WebSocket",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "Socket.IO",
+      "category": "Backend",
+      "level": "Familiar"
+    },
+    {
+      "title": "MongoDB",
+      "category": "Databases",
+      "level": "Familiar"
+    },
+    {
+      "title": "MySQL",
+      "category": "Databases",
+      "level": "Familiar"
+    },
+    {
+      "title": "Astra DB",
+      "category": "Databases",
+      "level": "Familiar"
+    },
+    {
+      "title": "SQL",
+      "category": "Databases",
+      "level": "Core"
+    },
+    {
+      "title": "NumPy",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Pandas",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Matplotlib",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Seaborn",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Scikit-learn",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "TensorFlow",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "PyTorch",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "OpenCV",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Generative AI",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Large Language Models",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "AI API Integration",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Computer Vision",
+      "category": "AI & ML",
+      "level": "Familiar"
+    },
+    {
+      "title": "Flutter",
+      "category": "Mobile",
+      "level": "Familiar"
+    },
+    {
+      "title": "Dart",
+      "category": "Mobile",
+      "level": "Familiar"
+    },
+    {
+      "title": "Git",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "GitHub",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "GitHub Actions",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "VS Code",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "Postman",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "Google Colab",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "Linux",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "VirtualBox",
+      "category": "Tools",
+      "level": "Familiar"
+    },
+    {
+      "title": "Vercel",
+      "category": "Cloud",
+      "level": "Familiar"
+    },
+    {
+      "title": "Render",
+      "category": "Cloud",
+      "level": "Familiar"
+    },
+    {
+      "title": "Netlify",
+      "category": "Cloud",
+      "level": "Familiar"
+    },
+    {
+      "title": "AWS fundamentals",
+      "category": "Cloud",
+      "level": "Learning"
+    },
+    {
+      "title": "Firebase",
+      "category": "Cloud",
+      "level": "Familiar"
+    },
+    {
+      "title": "Data Structures and Algorithms",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    },
+    {
+      "title": "Object-Oriented Programming",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    },
+    {
+      "title": "Database Management Systems",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    },
+    {
+      "title": "Software Engineering",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    },
+    {
+      "title": "Analytical Thinking",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    },
+    {
+      "title": "Problem Solving",
+      "category": "Fundamentals",
+      "level": "Familiar"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Web Development Intern",
+      "organization": "ApnoAI",
+      "description": "Built a responsive developer profile card with reusable React components, keyboard-accessible controls and persistent light and dark themes.",
+      "skills": "React, Tailwind CSS, HTML, JavaScript",
+      "verificationUrl": "https://github.com/nava-07/apnoai-task-2-navaneeth"
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Engineering · Computer Science and Engineering",
+      "organization": "Sri Shakthi Institute of Engineering and Technology, Coimbatore",
+      "date": "2024–2028",
+      "description": "Software engineering, AI, algorithms and database management systems."
+    },
+    {
+      "title": "Higher Secondary Education",
+      "organization": "A.R.C. Matric Higher Secondary School",
+      "date": "2024",
+      "description": "88.33%"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "Kaggle",
+      "status": "Two earned badges"
+    }
+  ],
+  "hackathons": [
+    {
+      "title": "Sri Shakthi Hackathon",
+      "status": "Final round"
+    },
+    {
+      "title": "HackSprint",
+      "status": "Participated"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Full-Stack Development Internship Certification"
+    }
+  ],
+  "profiles": [],
+  "resume": "",
+  "stats": {
+    "followers": 0,
+    "public_repos": 15,
+    "syncedAt": "2026-12-27T05:40:41.859Z"
+  },
+  "projects": [
+    {
+      "id": 1382676244,
+      "name": "ResQ",
+      "full_name": "nava-07/ResQ",
+      "html_url": "https://github.com/nava-07/ResQ",
+      "description": "ResQ is an intelligent disaster response and rescue coordination platform that connects citizens, volunteers and professional rescue teams through real-time SOS alerts, GPS-based incident tracking, interactive disaster maps and centralized emergency management. Built with the MERN stack and Socket.IO with planned AI-powered triage and disaster",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-09-23T03:30:09Z",
+      "updated_at": "2026-12-19T15:24:59Z",
+      "pushed_at": "2026-12-20T13:34:58Z",
+      "homepage": "",
+      "default_branch": "main",
+      "languages": [
+        "TypeScript",
+        "CSS",
+        "Shell",
+        "JavaScript",
+        "HTML"
+      ],
+      "screenshots": [],
+      "title": "ResQ 360",
+      "category": "AI, Full-stack, Hackathon",
+      "summary": "Emergency reporting and rescue coordination for citizens, volunteers and response teams. A simulation using synthetic data, not an emergency service.",
+      "technologies": [
+        "TypeScript",
+        "CSS",
+        "Shell",
+        "JavaScript",
+        "HTML",
+        "Socket.IO"
+      ],
+      "order": 0,
+      "featured": true,
+      "status": "Prototype",
+      "demo": ""
+    },
+    {
+      "id": 1427843037,
+      "name": "futureforge",
+      "full_name": "nava-07/futureforge",
+      "html_url": "https://github.com/nava-07/futureforge",
+      "description": "🚀 AI-Powered Skill Optimization & Career Intelligence Platform — Features Google Gemini 1.5 Flash Skill Gap Auditing, Multi-Metric ATS Resume Scanner (PDF/DOCX), Job Matching, Live Resume Builder with PDF Export, Dynamic Roadmaps & Public Developer Portfolios built with MERN & Tailwind CSS v4.",
+      "language": "JavaScript",
+      "topics": [
+        "ai",
+        "ats-scanner",
+        "career-guidance",
+        "developer-tools",
+        "express",
+        "gemini-ai",
+        "mern-stack",
+        "mongodb",
+        "nodejs",
+        "portfolio-builder",
+        "react",
+        "resume-builder",
+        "tailwindcss"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-10-21T03:44:02Z",
+      "updated_at": "2026-10-28T16:29:14Z",
+      "pushed_at": "2026-10-21T03:44:09Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "screenshots": [],
+      "title": "FutureForge",
+      "category": "AI, Full-stack",
+      "summary": "Career planning with skill gap analysis, résumé matching and personalized learning paths.",
+      "technologies": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "React",
+        "Tailwind CSS",
+        "Vite",
+        "Express",
+        "Node.js",
+        "MongoDB",
+        "Gemini"
+      ],
+      "order": 1,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1453628588,
+      "name": "pact-ai",
+      "full_name": "nava-07/pact-ai",
+      "html_url": "https://github.com/nava-07/pact-ai",
+      "description": "Delegate the Plan. Own the Payment. Consent-Aware Agentic Payments powered by Google Gemini and PayPal Orders v2 with deterministic policy enforcement and an immutable audit ledger.",
+      "language": "TypeScript",
+      "topics": [
+        "agentic-payments",
+        "fintech",
+        "gemini-api",
+        "governance",
+        "hackathon",
+        "mongodb",
+        "nodejs",
+        "paypal",
+        "react",
+        "typescript"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-11-11T06:52:38Z",
+      "updated_at": "2026-11-11T06:53:11Z",
+      "pushed_at": "2026-11-11T06:52:45Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Dockerfile"
+      ],
+      "screenshots": [],
+      "title": "Pact AI",
+      "category": "AI, Full-stack",
+      "summary": "Delegate the plan, own the payment. A consent-based workflow for AI-assisted planning and PayPal orders.",
+      "technologies": [
+        "TypeScript",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Dockerfile",
+        "React",
+        "Vite",
+        "Express",
+        "Node.js",
+        "MongoDB",
+        "Gemini",
+        "PayPal"
+      ],
+      "order": 2,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1445859209,
+      "name": "LifeOS",
+      "full_name": "nava-07/LifeOS",
+      "html_url": "https://github.com/nava-07/LifeOS",
+      "description": "LifeOS AI — Your Personal Digital Twin | Built with Meta Llama API, Multi-Agent Orchestration, RAG Knowledge Hub, and Persistent Memory Engine",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-11-04T15:41:16Z",
+      "updated_at": "2026-11-04T16:07:29Z",
+      "pushed_at": "2026-11-04T16:07:24Z",
+      "homepage": "",
+      "default_branch": "main",
+      "languages": [
+        "TypeScript",
+        "Python",
+        "CSS",
+        "JavaScript",
+        "HTML"
+      ],
+      "screenshots": [],
+      "title": "LifeOS AI",
+      "category": "AI, Full-stack, Hackathon",
+      "summary": "A personal digital twin that brings scheduling, memory and specialized Llama agents together.",
+      "technologies": [
+        "TypeScript",
+        "Python",
+        "CSS",
+        "JavaScript",
+        "HTML",
+        "React",
+        "Tailwind CSS",
+        "Vite",
+        "Node.js",
+        "MongoDB",
+        "FastAPI"
+      ],
+      "order": 3,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1466193788,
+      "name": "Scanalyze",
+      "full_name": "nava-07/Scanalyze",
+      "html_url": "https://github.com/nava-07/Scanalyze",
+      "description": "🔍 Scanalyze — Real-Time QR Code & URL Threat Intelligence Engine: Webcam QR detection, server-side image decoding, and heuristic security analysis for phishing domains, malicious keywords, and disguised URL shorteners.",
+      "language": "JavaScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-11-21T04:57:03Z",
+      "updated_at": "2026-11-21T04:57:16Z",
+      "pushed_at": "2026-11-21T04:57:12Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "JavaScript",
+        "CSS",
+        "HTML"
+      ],
+      "screenshots": [],
+      "title": "Scanalyze",
+      "category": "Cybersecurity, Full-stack",
+      "summary": "QR and URL safety checks with webcam scanning and threat intelligence.",
+      "technologies": [
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Express",
+        "Node.js"
+      ],
+      "order": 4,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1422992307,
+      "name": "FarmWise",
+      "full_name": "nava-07/FarmWise",
+      "html_url": "https://github.com/nava-07/FarmWise",
+      "description": "🌾 AI-Powered Smart Agriculture & Farmer Guidance System — Multilingual (23 Indian Languages), Gemini 1.5 Flash Vision Disease Scanner, Hyperlocal Weather, Live APMC Mandi Rates, and Farm Finance Ledger built with Flutter & Spring Boot.",
+      "language": "Dart",
+      "topics": [
+        "agriculture",
+        "computer-vision",
+        "dart",
+        "flutter",
+        "gemini-ai",
+        "java",
+        "multilingual",
+        "smart-farming",
+        "spring-boot"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-10-17T05:43:57Z",
+      "updated_at": "2026-11-02T14:46:23Z",
+      "pushed_at": "2026-11-14T07:58:57Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "Dart",
+        "Java",
+        "CMake",
+        "Batchfile",
+        "Shell",
+        "Swift",
+        "C++",
+        "C",
+        "Kotlin",
+        "Objective-C"
+      ],
+      "screenshots": [],
+      "title": "FarmWise AI",
+      "category": "AI, Mobile",
+      "summary": "Multilingual agricultural guidance and crop support in a Flutter application.",
+      "technologies": [
+        "Dart",
+        "Java",
+        "CMake",
+        "Batchfile",
+        "Shell",
+        "Swift",
+        "C++",
+        "C",
+        "Kotlin",
+        "Objective-C",
+        "Flutter",
+        "Spring Boot",
+        "Gemini"
+      ],
+      "order": 5,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1434639550,
+      "name": "RepoPilot-Ai",
+      "full_name": "nava-07/RepoPilot-Ai",
+      "html_url": "https://github.com/nava-07/RepoPilot-Ai",
+      "description": "Understand the code. Find the problem. Verify the fix. An open-source, repository-aware AI coding agent with multimodal bug investigation, patch generation and isolated test verification.",
+      "language": "Python",
+      "topics": [],
+      "stars": 1,
+      "forks": 0,
+      "created_at": "2026-10-26T16:26:07Z",
+      "updated_at": "2026-10-28T16:28:31Z",
+      "pushed_at": "2026-10-27T04:57:55Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "Python",
+        "TypeScript",
+        "PowerShell",
+        "Batchfile",
+        "CSS",
+        "HTML",
+        "JavaScript"
+      ],
+      "screenshots": [],
+      "title": "RepoPilot AI",
+      "category": "AI, Python, Developer tools",
+      "summary": "A repository-aware coding assistant that uses local inference to investigate bugs, propose patches and run isolated tests.",
+      "technologies": [
+        "Python",
+        "TypeScript",
+        "PowerShell",
+        "Batchfile",
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "React",
+        "Tailwind CSS",
+        "Vite",
+        "FastAPI",
+        "Ollama"
+      ],
+      "order": 6,
+      "featured": true,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1268034562,
+      "name": "bio",
+      "full_name": "nava-07/bio",
+      "html_url": "https://github.com/nava-07/bio",
+      "description": "My Portfolio Web ",
+      "language": "TypeScript",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-06-13T04:39:27Z",
+      "updated_at": "2026-11-14T08:09:49Z",
+      "pushed_at": "2026-06-13T10:50:05Z",
+      "homepage": "https://bio-khaki.vercel.app",
+      "default_branch": "main",
+      "languages": [
+        "TypeScript",
+        "JavaScript",
+        "CSS"
+      ],
+      "screenshots": [],
+      "title": "Bio",
+      "category": "Full-stack",
+      "summary": "My developer portfolio, with a Next.js frontend and an Express and MongoDB publishing console.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "React",
+        "Express",
+        "MongoDB"
+      ],
+      "order": 7,
+      "featured": true,
+      "status": "Public source",
+      "demo": "https://bio-khaki.vercel.app"
+    },
+    {
+      "id": 1470239267,
+      "name": "MyVault",
+      "full_name": "nava-07/MyVault",
+      "html_url": "https://github.com/nava-07/MyVault",
+      "description": "🔐 MyVault — Enterprise-Grade Personal Digital Locker & Secure Document Vault. Built with React 18, Vite, Tailwind CSS, Supabase PostgreSQL with Row Level Security (RLS), Private Storage Buckets with Signed URLs, Dual Email/Mobile Authentication, Native in-browser DOCX/PDF/CSV/Image Previewing, and ZIP Batch Export.",
+      "language": "JavaScript",
+      "topics": [
+        "digital-locker",
+        "document-management",
+        "postgresql",
+        "react",
+        "render",
+        "security",
+        "supabase",
+        "tailwindcss",
+        "vite"
+      ],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-11-24T13:54:46Z",
+      "updated_at": "2026-11-24T13:55:52Z",
+      "pushed_at": "2026-11-24T14:57:16Z",
+      "homepage": null,
+      "default_branch": "main",
+      "languages": [
+        "JavaScript",
+        "PLpgSQL",
+        "CSS",
+        "HTML"
+      ],
+      "screenshots": [],
+      "title": "MyVault",
+      "category": "Full-stack, Cybersecurity",
+      "summary": "A personal digital locker for organizing and managing documents.",
+      "technologies": [
+        "JavaScript",
+        "PLpgSQL",
+        "CSS",
+        "HTML",
+        "React",
+        "Tailwind CSS",
+        "Vite",
+        "PostgreSQL",
+        "Supabase"
+      ],
+      "order": 8,
+      "featured": false,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1469746608,
+      "name": "helpdesk",
+      "full_name": "nava-07/helpdesk",
+      "html_url": "https://github.com/nava-07/helpdesk",
+      "description": "⚡ POWERGRID AI Helpdesk — An enterprise-grade IT ticket management system powered by AI. Features real-time ticket tracking with Socket.io, Gemini AI-powered chatbot & smart suggestions, JWT authentication, team management, analytics dashboard, and a sleek modern UI. Built with Node.js, Express, MongoDB & vanilla frontend. 🎫🤖",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-11-24T06:28:48Z",
+      "updated_at": "2026-11-24T06:29:08Z",
+      "pushed_at": "2026-11-24T06:34:14Z",
+      "homepage": null,
+      "default_branch": "master",
+      "languages": [
+        "HTML",
+        "JavaScript",
+        "CSS"
+      ],
+      "screenshots": [],
+      "title": "POWERGRID AI Helpdesk",
+      "category": "Full-stack, AI",
+      "summary": "An AI-assisted IT ticket management system.",
+      "technologies": [
+        "HTML",
+        "JavaScript",
+        "CSS",
+        "Express",
+        "Node.js",
+        "MongoDB",
+        "Python",
+        "Gemini",
+        "Socket.IO"
+      ],
+      "order": 9,
+      "featured": false,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 1492762482,
+      "name": "apnoai-task-2-navaneeth",
+      "full_name": "nava-07/apnoai-task-2-navaneeth",
+      "html_url": "https://github.com/nava-07/apnoai-task-2-navaneeth",
+      "description": "A responsive personal portfolio website built using HTML and CSS as part of ApnoAI Web Development Internship – Task 1. Features a professional introduction, services, contact details and social profile links with a mobile-friendly design.",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-11T14:19:34Z",
+      "updated_at": "2026-12-21T16:25:33Z",
+      "pushed_at": "2026-12-21T15:25:28Z",
+      "homepage": "https://apnoai-task-1-navaneeth.vercel.app",
+      "default_branch": "main",
+      "languages": [
+        "HTML"
+      ],
+      "screenshots": [],
+      "title": "ApnoAI · Developer card",
+      "category": "Frontend",
+      "summary": "A responsive React profile card with theme switching, built for my web development internship.",
+      "technologies": [
+        "React",
+        "HTML",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "order": 10,
+      "featured": false,
+      "status": "Public source",
+      "demo": "https://apnoai-task-1-navaneeth.vercel.app"
+    },
+    {
+      "id": 1142229941,
+      "name": "Todo-app",
+      "full_name": "nava-07/Todo-app",
+      "html_url": "https://github.com/nava-07/Todo-app",
+      "description": "A best futurized Task Manager",
+      "language": "HTML",
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-01-26T05:58:10Z",
+      "updated_at": "2026-01-26T10:00:43Z",
+      "pushed_at": "2026-01-26T13:22:37Z",
+      "homepage": "https://todo-app-chi-red-56.vercel.app",
+      "default_branch": "master",
+      "languages": [
+        "HTML",
+        "JavaScript"
+      ],
+      "screenshots": [],
+      "title": "Todo",
+      "category": "Frontend",
+      "summary": "A task manager for the web.",
+      "technologies": [
+        "HTML",
+        "JavaScript"
+      ],
+      "order": 11,
+      "featured": false,
+      "status": "Public source",
+      "demo": ""
+    },
+    {
+      "id": 900334648,
+      "name": "nt-bookings7",
+      "full_name": "nava-07/nt-bookings7",
+      "html_url": "https://github.com/nava-07/nt-bookings7",
+      "description": null,
+      "language": null,
+      "topics": [],
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2024-12-08T14:14:08Z",
+      "updated_at": "2024-12-08T15:23:35Z",
+      "pushed_at": "2024-12-08T15:23:31Z",
+      "homepage": "https://nt-bookings7.vercel.app",
+      "default_branch": "main",
+      "languages": [],
+      "screenshots": [],
+      "title": "Traveler",
+      "category": "Frontend",
+      "summary": "An early HTML travel website.",
+      "technologies": [
+        "HTML"
+      ],
+      "order": 12,
+      "featured": false,
+      "status": "Public source",
+      "demo": ""
+    }
+  ]
+}
